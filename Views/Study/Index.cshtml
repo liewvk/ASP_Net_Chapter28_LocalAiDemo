@@ -1,0 +1,43 @@
+﻿@model LocalAiDemo.Models.StudyInput
+@{
+    ViewData["Title"] = "Local AI Study Assistant";
+}
+<h1>@ViewData["Title"]</h1>
+<p>Ask a question about programming.</p>
+ 
+<form asp-action="Index" method="post">
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Question"
+               class="form-label"></label>
+        <textarea asp-for="Question" rows="4"
+                  class="form-control"
+                  maxlength="1000"></textarea>
+        <span asp-validation-for="Question"
+              class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary" type="submit">
+        Ask AI
+    </button>
+    <a asp-action="Index" class="btn btn-secondary">
+        Clear
+    </a>
+</form>
+ 
+@if (ViewData["Answer"] is string answer)
+{
+    <section class="card mt-4">
+        <div class="card-body">
+            <h2 class="h5">AI response</h2>
+            <div style="white-space: pre-wrap;">@answer</div>
+            <small class="text-muted">
+                Verify AI-generated information.
+            </small>
+        </div>
+    </section>
+}
+ 
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
